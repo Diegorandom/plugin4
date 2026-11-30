@@ -9,7 +9,7 @@ Este repositorio es el punto de partida de la **Práctica 4**. El plugin ya func
 1. La práctica, descrita completa
 2. Qué hay en este repositorio
 3. Requisitos
-4. Cómo se compila
+4. Cómo se compila y cómo se prueba en el DAW
 5. El flujo de señal
 6. Los dos procesos, con su código
 7. Los controles
@@ -115,16 +115,90 @@ El DSP vive en las primeras 40 líneas de `PluginProcessor.cpp`. Son dos funcion
 
 **Sobre la licencia de JUCE.** JUCE es de licencia doble: AGPLv3 o comercial. Este repositorio se publica bajo AGPLv3, así que puedes compilarlo sin pagar. Si algún día vendes un plugin hecho con JUCE y no quieres abrir el código, tendrás que comprar la licencia comercial.
 
-## 4. Cómo se compila
+## 4. Cómo se compila y cómo se prueba en el DAW
+
+### 4.1 Compilar
+
+Tres comandos. El primero se corre una vez; los otros dos, cada vez que cambias código.
 
 ```bash
-cmake -S . -B build -DJUCE_DIR=/ruta/a/JUCE
+cmake -S . -B build -DJUCE_DIR=/Applications/JUCE-8.0.16-security
 cmake --build build --config Release -j 8
 ```
 
-Si JUCE está en `/Applications/JUCE` o en `/Applications/JUCE-8.0.16-security`, no hace falta pasar `JUCE_DIR`.
+Si JUCE está en `/Applications/JUCE` o en `/Applications/JUCE-8.0.16-security`, `JUCE_DIR` es opcional y puedes escribir solo:
 
-El build copia el VST3 y el AU a las carpetas de usuario. No hace falta `sudo`.
+```bash
+cmake -S . -B build
+cmake --build build --config Release -j 8
+```
+
+En Windows, con Visual Studio instalado:
+
+```bat
+cmake -S . -B build -DJUCE_DIR=C:/JUCE
+cmake --build build --config Release -j 8
+```
+
+### 4.2 Solo el VST3
+
+Si no quieres compilar los tres formatos, pide el target por su nombre.
+
+```bash
+cmake --build build --config Release --target Plugin4_VST3 -j 8
+```
+
+Los otros dos targets se llaman `Plugin4_AU` y `Plugin4_Standalone`.
+
+### 4.3 Dónde quedan los archivos
+
+El proyecto tiene `COPY_PLUGIN_AFTER_BUILD` activado, así que cada compilación **instala** el plugin en tus carpetas de usuario. No hace falta `sudo` ni copiar nada a mano.
+
+| Formato | Ruta | En Windows |
+|---|---|---|
+| VST3 | `~/Library/Audio/Plug-Ins/VST3/Plugin4.vst3` | `C:\Program Files\Common Files\VST3\Plugin4.vst3` |
+| AU | `~/Library/Audio/Plug-Ins/Components/Plugin4.component` | no existe |
+| Standalone | `build/Plugin4_artefacts/Release/Standalone/Plugin4.app` | `build\Plugin4_artefacts\Release\Standalone\Plugin4.exe` |
+
+El VST3 también queda en `build/Plugin4_artefacts/Release/VST3/Plugin4.vst3`. Esa copia es la del build, no la instalada.
+
+**Comprueba que la instalación es de ahora mismo.** Si la fecha no es la de tu compilación, el DAW va a cargar el binario viejo.
+
+```bash
+ls -l ~/Library/Audio/Plug-Ins/VST3/Plugin4.vst3/Contents/MacOS/Plugin4
+```
+
+### 4.4 Abrirlo en el DAW
+
+**REAPER.** No hay que escanear nada. Abre el navegador de FX y busca `Plugin4` en la carpeta VST3. Arrástralo a una pista. Si no aparece, cierra y vuelve a abrir REAPER.
+
+**Ableton Live.** Preferencias, Plug-Ins, activa VST3 y pulsa *Rescan*. Aparece en la categoría de efectos, dentro del fabricante Casa Occidente.
+
+**Logic Pro.** Solo carga el AU. Si acabas de compilar, cierra Logic antes de abrirlo. Si no aparece, cierra Logic y ejecuta `killall -9 AudioComponentRegistrar` para forzar el reescaneo.
+
+**Standalone.** El `.app` no necesita DAW. Ábrelo con doble clic. Es la forma más rápida de ver que el plugin arranca.
+
+### 4.5 Probarlo con una señal
+
+1. Crea una pista de audio y pon un seno de 440 Hz, o un bucle de voz.
+2. Inserta `Plugin4`.
+3. Sube `Drive` a 100 % y `Input Gain` a +12 dB. El sonido se endurece.
+4. Baja `Sides` a 0. La imagen se va al centro y baja 6 dB.
+5. Sube `Sides` a 2. La imagen se abre y la derecha queda invertida.
+6. Pon `Auto Makeup` al 100 % y alterna el bypass. El nivel no cambia, y oyes solo el cambio de timbre.
+
+### 4.6 Si el DAW no lo ve, o si se oye el plugin viejo
+
+Estos son los cuatro fallos, en el orden en que ocurren.
+
+| Síntoma | Causa | Arreglo |
+|---|---|---|
+| No aparece en la lista | El host no ha reescaneado | Rescan en preferencias, o reinicia el DAW |
+| Aparece y no hace nada | Cargó un binario anterior que estaba en memoria | Cierra el DAW del todo, ábrelo, quita el plugin y vuelve a insertarlo |
+| Logic no lo lista | El registro de AU no se ha refrescado | Cierra Logic y ejecuta `killall -9 AudioComponentRegistrar` |
+| macOS lo bloquea | El binario no está firmado | Ajustes del Sistema, Seguridad y Privacidad, *Abrir igualmente* |
+
+**Cómo saber qué versión cargaste.** Este plugin muestra su nombre y su número de controles en la ventana. Si la ventana no coincide con lo que compilaste, es el binario viejo.
 
 ## 5. El flujo de señal
 
