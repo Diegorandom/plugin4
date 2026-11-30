@@ -80,3 +80,27 @@ target_link_libraries(CheckPlugin4 PRIVATE
     juce::juce_gui_basics
     juce::juce_recommended_config_flags
     juce::juce_recommended_warning_flags)
+
+# La suite de la Practica 4. Comprueba cada mejora contra una medida y sale con
+# codigo 1 si la obligatoria no pasa o si no hay ninguna electiva.
+juce_add_console_app(TestsPlugin4 PRODUCT_NAME "Tests Plugin4")
+
+target_sources(TestsPlugin4 PRIVATE
+    PluginProcessor.cpp
+    PluginEditor.cpp
+    PluginProcessor.h
+    PluginEditor.h
+    RighteousLookAndFeel.h
+    tests.cpp)
+
+target_compile_definitions(TestsPlugin4 PUBLIC
+    JUCE_WEB_BROWSER=0
+    JUCE_USE_CURL=0)
+
+target_link_libraries(TestsPlugin4 PRIVATE
+    juce::juce_audio_processors
+    juce::juce_audio_utils
+    juce::juce_dsp
+    juce::juce_gui_basics
+    juce::juce_recommended_config_flags
+    juce::juce_recommended_warning_flags)

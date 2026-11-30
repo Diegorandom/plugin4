@@ -16,11 +16,14 @@ Este repositorio es el punto de partida de la **Práctica 4**. El plugin ya func
 8. Los presets
 9. Cinco pruebas para escuchar lo que hace
 10. Cómo se mide sin abrir un DAW
-11. Qué se entrega
-12. La rúbrica
-13. La regla del video A/B
-14. Límites conocidos
-15. Licencia
+11. Cómo saber si tu mejora está hecha
+12. Qué se entrega
+13. La rúbrica
+14. La regla del video A/B
+15. Límites conocidos
+16. Licencia
+
+**Documentación de clase:** [docs/documentacion-de-clase.md](docs/documentacion-de-clase.md)
 
 ---
 
@@ -94,6 +97,9 @@ Sin número medido no hay primer criterio, aunque el código compile.
 | `RighteousLookAndFeel.h` | La piel: panel radial y colores |
 | `check.cpp` | Un programa que corre el procesador sin DAW |
 | `CMakeLists.txt` | El build del AU, el VST3 y el Standalone |
+| `tests.cpp` | La suite: comprueba cada mejora contra una medida |
+| `run-tests.sh` | Un comando para compilar y correr la suite |
+| [`docs/documentacion-de-clase.md`](docs/documentacion-de-clase.md) | **La documentación de la clase**: controles, unidades, pruebas y referencias |
 
 El DSP vive en las primeras 40 líneas de `PluginProcessor.cpp`. Son dos funciones de dieciséis líneas en total. Todo lo demás es el andamiaje que un plugin necesita para existir.
 
@@ -233,7 +239,45 @@ Imprime dos cosas. Primero, la matriz Mid/Side con tres señales de entrada y tr
 
 Ese programa es el modelo de lo que pide la práctica: **un número reproducible antes de creer que algo funciona**.
 
-## 11. Qué se entrega
+## 11. Cómo saber si tu mejora está hecha
+
+Hay una suite. Se corre con un comando, desde la raíz del repo:
+
+```bash
+./run-tests.sh
+```
+
+Compila el procesador real y lo prueba sin DAW. Tarda menos de un minuto.
+
+**Cómo se lee.** Cada mejora imprime `PASA`, `FALLA` u `OMITE`. Al final:
+
+- `VERDE` y código de salida 0: la obligatoria pasa y hay al menos una electiva.
+- `ROJO` y código de salida 1: falta algo.
+
+**Hoy la suite da rojo, y es correcto.** El repo de partida no trae el bypass, así que la primera prueba falla. Comprobado: con una implementación de referencia, la razón baja a 0,66 y sale verde. La suite puede pasar.
+
+**El contrato.** Cada mejora se pide por el nombre de su parámetro. Si el nombre no coincide, la prueba falla y dice cuál falta. No es un capricho: sin un nombre fijo, la prueba no puede encontrar tu control.
+
+| Mejora | Parámetro | Rango | Significado |
+|---|---|---|---|
+| Bypass (obligatoria) | `master.bypass` | 0 a 1 | 0 procesa, 1 bypass |
+| Polaridad | `master.polarity` | 0 a 1 | 0 normal, 1 invertida |
+| Trim de salida | `master.trimDb` | −24 a 24 | dB de ganancia final |
+| Oversampling | `master.oversample` | 0 a 1 | 0 sin, 1 con 4× |
+| Medidor | `master.correlation` | −1 a 1 | correlación L/R |
+
+Se declaran en `createLayout()`, junto a los otros parámetros, con el mismo patrón.
+
+**Qué mide cada prueba.**
+
+1. **Bypass.** Un seno de 48 Hz con el bypass conmutado en la cresta y en el valle. Compara el salto máximo durante la conmutación con el de régimen. El primero no puede pasar del doble.
+2. **Polaridad y trim.** La señal invertida tiene que ser el negativo exacto. El trim a −6 dB tiene que escalar por 0,501.
+3. **Oversampling.** Un seno de 5 kHz a +12 dB. El alias en 3 kHz tiene que bajar 6 dB o más al activarlo. Además el plugin tiene que declarar su latencia.
+4. **Medidor.** En mono marca +1. Con un canal invertido, −1.
+
+**Si una prueba no aplica**, imprime `OMITE` y no cuenta como fallo. Pero si no hay ninguna electiva, la suite sale en rojo.
+
+## 12. Qué se entrega
 
 1. El código, que compila en frío con los comandos de la sección 4.
 2. Una página en PDF o Markdown con las cuatro preguntas de la sección 1.
@@ -241,7 +285,7 @@ Ese programa es el modelo de lo que pide la práctica: **un número reproducible
 
 El video no necesita edición. Puede ser una captura de pantalla del DAW.
 
-## 12. La rúbrica
+## 13. La rúbrica
 
 | Criterio | Peso | Cómo se comprueba |
 |---|---|---|
@@ -252,7 +296,7 @@ El video no necesita edición. Puede ser una captura de pantalla del DAW.
 
 Un plugin que mejora el sonido pero no trae número saca cero en el primer criterio.
 
-## 13. La regla del video A/B
+## 14. La regla del video A/B
 
 Un solo pasaje, dos escuchas: sin la mejora y con la mejora.
 
@@ -267,7 +311,7 @@ Hay que decir cuál se usó, en una frase, dentro del video o en el documento.
 
 Sin nivel igualado, lo más fuerte gana siempre. El oído no distingue «mejor» de «más».
 
-## 14. Límites conocidos
+## 15. Límites conocidos
 
 Van aquí, no en letra pequeña.
 
@@ -276,7 +320,7 @@ Van aquí, no en letra pequeña.
 - **El proyecto usa `RighteousLookAndFeel.h`.** Si cambias la piel, el editor deja de parecerse a las otras prácticas.
 - **La comparación de Auto Makeup es de RMS.** Con señales muy dinámicas el seguidor tarda en asentarse.
 
-## 15. Licencia
+## 16. Licencia
 
 AGPLv3. Puedes usar, estudiar, modificar y compartir este código. Si distribuyes una versión modificada, tiene que ir con su código fuente y bajo la misma licencia.
 
