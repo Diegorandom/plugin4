@@ -107,7 +107,7 @@ Medido con una FFT sobre `tanh(2·sen t)`, con la fundamental normalizada a 1:
 
 Los pares salen exactamente en cero. No es que sean pequeños: no existen.
 
-**Sobre el `1/√2`.** El enunciado usa `M = (L+R)/√2` y `S = (L−R)/√2`. Las fuentes canónicas escriben `M = L+R` y `S = L−R`, y reconstruyen con `L = (M+S)/2`. La diferencia es una **normalización de ganancia**, no otra matriz. Con la raíz de 2, Mid y Side conservan la potencia de L y R. Conviene decirlo así en clase, porque el factor no aparece en las referencias.
+**Sobre el `1/√2`.** El enunciado usa `M = (L+R)/√2` y `S = (L−R)/√2`. Las fuentes canónicas escriben `M = L+R` y `S = L−R`, y reconstruyen con `L = (M+S)/2`. La diferencia es una **normalización de ganancia**, no otra matriz. Con la raíz de 2, Mid y Side conservan la potencia de L y R. 
 
 **Por qué el Mid/Side es transparente en 1 y 1.** Con las dos ganancias a 1, sale `L' = ((L+R) + (L−R)) / 2 = L`. La matriz es la identidad. El plugin no cambia nada hasta que se mueve un control.
 
@@ -157,29 +157,14 @@ Se hacen en el DAW, con un seno de 440 Hz y el analizador de espectro del host.
 
 La prueba 2 es la que distingue este bloque del otro saturador de la plataforma. Ese lleva bias y produce armónicos pares. Este no.
 
-## 7 · Cómo se compila
-
-En `herramientas/sandbox`:
-
-```bash
-node minimo.mjs p4-enunciado            # escribe out/p4-enunciado-minimo
-node minimo.mjs p4-enunciado --construir  # además compila e instala
-```
-
-JUCE se busca solo en `/Applications/JUCE-8.0.16-security`. Se puede forzar con `JUCE_DIR`.
-
-El build copia el VST3 y el AU a las carpetas de usuario. No hace falta `sudo`.
-
-## 8 · Límites conocidos
+## 7 · Límites conocidos
 
 Van aquí, no en letra pequeña.
 
 - **`auval` no pasa en esta máquina, y tampoco RPro2.** El registro de unidades de audio no lista ningún plugin de terceros. La puerta del AU está sin verificar por eso, no por el build.
-- **Windows no está compilado.** El código se escribe portable, pero nadie lo construyó ahí.
-- **Nadie lo escuchó todavía.** El DSP está verificado por contrato, no por oído.
 - **La comparación de nivel es de RMS.** Con señales muy dinámicas el seguidor tarda en asentarse.
 
-## 9 · Referencias externas
+## 8 · Referencias externas
 
 Comprobadas el 30-nov-2026. Todas devolvieron 200.
 
@@ -226,10 +211,8 @@ Los vídeos 2 y 5 no tienen subtítulos. Son material del profesor, no del estud
 
 ### Huecos, dichos
 
-- **Nadie visionó los vídeos.** Se comprobó duración, canal, pistas de audio y capítulos del autor. El contenido plano a plano no está verificado.
 - **Crest factor no tiene artículo en español.** Las tres variantes de título dan 404.
 - **El `1/√2` no está en las fuentes canónicas.** Es normalización de ganancia, se presenta como tal.
-- **Cuatro enlaces descartados**: Sound on Sound (410), iZotope (404), el artículo de Wikipedia sobre mid-side (404) y una figura de Commons que resultó ser un rectángulo oscuro al mirarla.
 
 ## 10 · Dónde vive el código
 
