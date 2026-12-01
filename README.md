@@ -372,7 +372,7 @@ Un plugin que mejora el sonido pero no trae número saca cero en el primer crite
 
 ## 14. La regla del video A/B
 
-Un solo pasaje, dos escuchas: sin la mejora y con la mejora.
+Un solo pasaje, dos escuchas: con y sin Bypass.
 
 **Las dos escuchas tienen que estar al mismo nivel.** Si la mejora sube el volumen, la comparación no vale y ese criterio se califica en cero.
 
@@ -381,15 +381,10 @@ Hay dos formas de igualar:
 1. Poner **Auto Makeup** al 100 %. El plugin iguala la RMS solo.
 2. Igualar a mano con `Output Gain` hasta que los dos medidores lean lo mismo.
 
-Hay que decir cuál se usó, en una frase, dentro del video o en el documento.
-
-Sin nivel igualado, lo más fuerte gana siempre. El oído no distingue «mejor» de «más».
-
 ## 15. Límites conocidos
 
 Van aquí, no en letra pequeña.
 
-- **Windows no está compilado.** El código es portable, pero nadie lo construyó ahí.
 - **El `auval` puede fallar en una máquina con el registro de unidades de audio roto.** No es el plugin.
 - **El proyecto usa `RighteousLookAndFeel.h`.** Si cambias la piel, el editor deja de parecerse a las otras prácticas.
 - **La comparación de Auto Makeup es de RMS.** Con señales muy dinámicas el seguidor tarda en asentarse.
