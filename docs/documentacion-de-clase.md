@@ -157,16 +157,14 @@ Se hacen en el DAW, con un seno de 440 Hz y el analizador de espectro del host.
 
 La prueba 2 es la que distingue este bloque del otro saturador de la plataforma. Ese lleva bias y produce armónicos pares. Este no.
 
-## 8 · Límites conocidos
+## 7 · Límites conocidos
 
 Van aquí, no en letra pequeña.
 
 - **`auval` no pasa en esta máquina, y tampoco RPro2.** El registro de unidades de audio no lista ningún plugin de terceros. La puerta del AU está sin verificar por eso, no por el build.
-- **Windows no está compilado.** El código se escribe portable, pero nadie lo construyó ahí.
-- **Nadie lo escuchó todavía.** El DSP está verificado por contrato, no por oído.
 - **La comparación de nivel es de RMS.** Con señales muy dinámicas el seguidor tarda en asentarse.
 
-## 9 · Referencias externas
+## 8 · Referencias externas
 
 Comprobadas el 30-nov-2026. Todas devolvieron 200.
 
