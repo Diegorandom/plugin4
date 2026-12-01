@@ -157,19 +157,6 @@ Se hacen en el DAW, con un seno de 440 Hz y el analizador de espectro del host.
 
 La prueba 2 es la que distingue este bloque del otro saturador de la plataforma. Ese lleva bias y produce armónicos pares. Este no.
 
-## 7 · Cómo se compila
-
-En `herramientas/sandbox`:
-
-```bash
-node minimo.mjs p4-enunciado            # escribe out/p4-enunciado-minimo
-node minimo.mjs p4-enunciado --construir  # además compila e instala
-```
-
-JUCE se busca solo en `/Applications/JUCE-8.0.16-security`. Se puede forzar con `JUCE_DIR`.
-
-El build copia el VST3 y el AU a las carpetas de usuario. No hace falta `sudo`.
-
 ## 8 · Límites conocidos
 
 Van aquí, no en letra pequeña.
