@@ -107,7 +107,7 @@ Medido con una FFT sobre `tanh(2·sen t)`, con la fundamental normalizada a 1:
 
 Los pares salen exactamente en cero. No es que sean pequeños: no existen.
 
-**Sobre el `1/√2`.** El enunciado usa `M = (L+R)/√2` y `S = (L−R)/√2`. Las fuentes canónicas escriben `M = L+R` y `S = L−R`, y reconstruyen con `L = (M+S)/2`. La diferencia es una **normalización de ganancia**, no otra matriz. Con la raíz de 2, Mid y Side conservan la potencia de L y R. Conviene decirlo así en clase, porque el factor no aparece en las referencias.
+**Sobre el `1/√2`.** El enunciado usa `M = (L+R)/√2` y `S = (L−R)/√2`. Las fuentes canónicas escriben `M = L+R` y `S = L−R`, y reconstruyen con `L = (M+S)/2`. La diferencia es una **normalización de ganancia**, no otra matriz. Con la raíz de 2, Mid y Side conservan la potencia de L y R. 
 
 **Por qué el Mid/Side es transparente en 1 y 1.** Con las dos ganancias a 1, sale `L' = ((L+R) + (L−R)) / 2 = L`. La matriz es la identidad. El plugin no cambia nada hasta que se mueve un control.
 
