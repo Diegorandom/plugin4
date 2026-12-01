@@ -211,10 +211,8 @@ Los vídeos 2 y 5 no tienen subtítulos. Son material del profesor, no del estud
 
 ### Huecos, dichos
 
-- **Nadie visionó los vídeos.** Se comprobó duración, canal, pistas de audio y capítulos del autor. El contenido plano a plano no está verificado.
 - **Crest factor no tiene artículo en español.** Las tres variantes de título dan 404.
 - **El `1/√2` no está en las fuentes canónicas.** Es normalización de ganancia, se presenta como tal.
-- **Cuatro enlaces descartados**: Sound on Sound (410), iZotope (404), el artículo de Wikipedia sobre mid-side (404) y una figura de Commons que resultó ser un rectángulo oscuro al mirarla.
 
 ## 10 · Dónde vive el código
 
