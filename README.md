@@ -1,3 +1,5 @@
+**Español** · [English](README.en.md)
+
 # Plugin4 — Práctica 4
 
 Un plugin de JUCE con dos procesos: saturación por curva `tanh` y amplitud estéreo por matriz Mid/Side.
